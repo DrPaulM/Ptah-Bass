@@ -158,8 +158,16 @@ footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;font
   <div class="kicker">Watch</div>
   <h2>See him <em>play</em></h2>
   <!-- Replace VIDEO_ID with a YouTube video ID -->
-  <div class="images/ptah bass.jpg"><iframe src="https://www.youtube.com/@dansonmuriuki4034" title="Performance video" allowfullscreen></iframe></div>
-</div></section>
+ <div class="video" id="videoBox" onclick="playVideo()" style="position:relative; cursor:pointer; border-radius:12px; overflow:hidden;">
+  <img src="images/ptah-bass.jpg" alt="Ptah Bass Performance" style="width:100%; display:block; border-radius:12px;" />
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#FFD700; color:#071224; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; box-shadow:0 4px 20px rgba(0,0,0,0.4);">▶</div>
+  <p style="text-align:center; margin-top:8px; color:#FFD700; font-weight:700;">▶ Watch Ptah Bass Play</p>
+</div>
+<script>
+function playVideo() {
+  document.getElementById('videoBox').innerHTML = '<iframe src="https://www.youtube.com/embed/c1IqeKQZx0A?autoplay=1" style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+}
+</script>
 
 <section class="contact" id="contact"><div class="wrap grid">
   <div>
