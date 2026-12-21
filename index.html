@@ -187,27 +187,45 @@ footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;font
   <div class="kicker">Watch</div>
   <h2>See him <em>play</em></h2>
   <!-- Replace VIDEO_ID with a YouTube video ID -->
-<div style="display:grid;gap:16px">
+<style>
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.vid-grid{grid-template-columns:1fr 1fr;gap:10px}}
+.vid-card{background:#071224;border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,.25)}
+.vid-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.vid-card .vid-title{padding:10px 12px;color:#FFD700;font-size:12px;font-weight:700;letter-spacing:.5px}
+.vid-card .vid-sub{padding:0 12px 12px;color:#fff;font-size:13px;font-weight:700;line-height:1.3}
+</style>
 
-  <!-- VIDEO 1 - Original, don't change -->
-  <div class="video" id="videoBox1" onclick="playVideo1()" style="position:relative; cursor:pointer; border-radius:12px; overflow:hidden;">
-    <img src="images/ptah bass.jpg" alt="Ptah Bass Performance" style="width:100%; display:block; border-radius:12px;" />
-    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#FFD700; color:#071224; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; box-shadow:0 4px 20px rgba(0,0,0,0.4);">▶</div>
-    <p style="text-align:center; margin-top:8px; color:#FFD700; font-weight:700;">▶ Watch Ptah Bass Play</p>
+<div class="vid-grid">
+
+  <!-- VIDEO 1 -->
+  <div class="vid-card">
+    <div id="videoBox1" onclick="playVideo1()" style="position:relative;cursor:pointer">
+      <img src="images/ptah bass.jpg" alt="Ptah Bass Performance">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFD700;color:#071224;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">▶</div>
+    </div>
+    <div class="vid-title">LIVE RECORDING • STUDIO</div>
+    <div class="vid-sub">Live Recording in Studio</div>
   </div>
 
   <!-- VIDEO 2 -->
-  <div class="video" id="videoBox2" onclick="playVideo2()" style="position:relative; cursor:pointer; border-radius:12px; overflow:hidden;">
-    <img src="https://i.ytimg.com/vi/HU2QIdT22ks/hqdefault.jpg" alt="Ptah Bass Performance 2" style="width:100%; display:block; border-radius:12px;" />
-    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#FFD700; color:#071224; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; box-shadow:0 4px 20px rgba(0,0,0,0.4);">▶</div>
-    <p style="text-align:center; margin-top:8px; color:#FFD700; font-weight:700;">▶ Watch Ptah Bass Play</p>
+  <div class="vid-card">
+    <div id="videoBox2" onclick="playVideo2()" style="position:relative;cursor:pointer">
+      <img src="https://i.ytimg.com/vi/HU2QIdT22ks/hqdefault.jpg" alt="Ptah Bass Performance 2">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFD700;color:#071224;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">▶</div>
+    </div>
+    <div class="vid-title">BASS COVER • PTAH BASS</div>
+    <div class="vid-sub">Fanda Nayo Bass Cover</div>
   </div>
 
   <!-- VIDEO 3 -->
-  <div class="video" id="videoBox3" onclick="playVideo3()" style="position:relative; cursor:pointer; border-radius:12px; overflow:hidden;">
-    <img src="https://i.ytimg.com/vi/VxdJY7X8ulA/hqdefault.jpg" alt="Ptah Bass Performance 3" style="width:100%; display:block; border-radius:12px;" />
-    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#FFD700; color:#071224; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; box-shadow:0 4px 20px rgba(0,0,0,0.4);">▶</div>
-    <p style="text-align:center; margin-top:8px; color:#FFD700; font-weight:700;">▶ Watch Ptah Bass Play</p>
+  <div class="vid-card">
+    <div id="videoBox3" onclick="playVideo3()" style="position:relative;cursor:pointer">
+      <img src="https://i.ytimg.com/vi/VxdJY7X8ulA/hqdefault.jpg" alt="Ptah Bass Performance 3">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFD700;color:#071224;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">▶</div>
+    </div>
+    <div class="vid-title">LIVE • PTAH BASS</div>
+    <div class="vid-sub">Ptah Bass Live Session</div>
   </div>
 
 </div>
@@ -221,15 +239,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;font
 </div>
 
 <script>
-function playVideo1() {
-  document.getElementById('videoBox1').innerHTML = '<iframe src="https://www.youtube.com/embed/c1IqeKQZx0A?autoplay=1" style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-}
-function playVideo2() {
-  document.getElementById('videoBox2').innerHTML = '<iframe src="https://www.youtube.com/embed/HU2QIdT22ks?autoplay=1" style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-}
-function playVideo3() {
-  document.getElementById('videoBox3').innerHTML = '<iframe src="https://www.youtube.com/embed/VxdJY7X8ulA?autoplay=1" style="width:100%; aspect-ratio:16/9; border:0; border-radius:12px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-}
+function playVideo1(){document.getElementById('videoBox1').innerHTML='<iframe src="https://www.youtube.com/embed/c1IqeKQZx0A?autoplay=1" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';}
+function playVideo2(){document.getElementById('videoBox2').innerHTML='<iframe src="https://www.youtube.com/embed/HU2QIdT22ks?autoplay=1" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';}
+function playVideo3(){document.getElementById('videoBox3').innerHTML='<iframe src="https://www.youtube.com/embed/VxdJY7X8ulA?autoplay=1" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';}
 </script>
 <section class="contact" id="contact"><div class="wrap grid">
   <div>
