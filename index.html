@@ -137,9 +137,17 @@ footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;font
     display: none;
   }
 }
-  .hero-slide {
+  .hero-slideshow {
+  background: #071224;
+}
+.hero-slide {
   object-fit: contain !important;
-  background: #000;
+}
+.hero-slide.blur-bg {
+  object-fit: cover !important;
+  filter: blur(30px) brightness(0.6);
+  transform: scale(1.1);
+  opacity: 1 !important;
 }
 </style>
 </head>
@@ -330,6 +338,7 @@ function menu(open){document.getElementById('nav').classList.toggle('open',open)
   <script>
 let currentSlide = 0;
 const slides = document.querySelectorAll('.hero-slide');
+    slides.forEach(s => { let b = s.cloneNode(); b.classList.add('blur-bg'); b.style.zIndex = '-1'; document.querySelector('.hero-slideshow').prepend(b); });
 function showNextSlide(){
   slides[currentSlide].style.opacity = '0';
   currentSlide = (currentSlide + 1) % slides.length;
